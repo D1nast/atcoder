@@ -1,32 +1,28 @@
-# https://atcoder.jp/contests/abc452/tasks/abc452_d
-# 貪欲法と二分探索の合わせ技の問題
-# Liから始まり、Rをどこまで広げられるかを確認する
-# Tiの文字が出現する位置を配列に格納して、二分探索する
+n = int(input())
+a = list(map(int,input().split()))
+sum = [[0,0] for _ in range(n+1)] 
+pointer = [0]*(n+1)
 
-import bisect
-s = input()
-t = input()
-ans = 0
-# Tの文字がSに出現するindを格納するための辞書
-dict = {t[i]:[] for i in range(len(t)) }
-for i in range(len(s)): # Siの文字が存在するなら
-    if s[i] in dict: dict[s[i]].append(i)
+tmp = 0
+# 累積和の作成
+for i in range(n):
+    tmp += a[i]
+    sum[i+1][0] = min(sum[i][0],tmp)
+    sum[i+1][1] = max(sum[i][1],tmp)
 
-for l in range(len(s)):
-    tmp = l
-    for j in range(len(t)):
-        if j>0: tmp +=1
-        # Ti文字の位置を探る
-        r = bisect.bisect_left(dict[t[j]],tmp)
-        # rが範囲内の場合
-        if r < len(dict[t[j]]):
-            tmp = dict[t[j]][r]
-        # rが範囲外の場合
-        else:
-            tmp = len(s)
-        r = tmp
-        # print("r",r,"l",l,"tmp",tmp)
-    ans += r-l
-    # print(ans)
+ans = sum[-1][1] - sum[-1][0]+1
+print(sum)
+# 各iを選んで符号を反転させた時
+# for i in range(n):
+    
+        
 
-print(ans)
+
+# 2Ai平行移動する
+# [-2,0],[-2,1],[-2,1]
+
+# i時点での累積和と、変更後の末尾の累積和で比較する
+
+
+# 変更する前では値は変わらない
+# 変更前後の最小値・最大値を確認する
