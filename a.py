@@ -1,31 +1,32 @@
-n,q = list(map(int,input().split()))
-query = []
-pointer = -1
-tracking = -1
-server = [""]
+# https://atcoder.jp/contests/abc452/tasks/abc452_d
+# 貪欲法と二分探索の合わせ技の問題
+# Liから始まり、Rをどこまで広げられるかを確認する
+# Tiの文字が出現する位置を配列に格納して、二分探索する
 
-for i in range(q):
-    get = list(map(str,input().split()))
-    if get[0] == "3":
-        pointer = i
-        tracking = get[1]
-    query.append(get)
+import bisect
+s = input()
+t = input()
+ans = 0
+# Tの文字がSに出現するindを格納するための辞書
+dict = {t[i]:[] for i in range(len(t)) }
+for i in range(len(s)): # Siの文字が存在するなら
+    if s[i] in dict: dict[s[i]].append(i)
 
-for i in reversed(range(pointer)):
-    if query[i][0] == "1":
-        if query[i][1] == tracking:
-            tracking = "-1"
-    elif query[i][0] == "2":
-        if tracking == query[i][1]:
-            server.append(query[i][2][::-1])
-    else:
-        if tracking == "-1":
-            tracking = query[i][1]
+for l in range(len(s)):
+    tmp = l
+    for j in range(len(t)):
+        if j>0: tmp +=1
+        # Ti文字の位置を探る
+        r = bisect.bisect_left(dict[t[j]],tmp)
+        # rが範囲内の場合
+        if r < len(dict[t[j]]):
+            tmp = dict[t[j]][r]
+        # rが範囲外の場合
+        else:
+            tmp = len(s)
+        r = tmp
+        # print("r",r,"l",l,"tmp",tmp)
+    ans += r-l
+    # print(ans)
 
-# クエリ１が来た場合は、次の３を探す
-# クエリ2の場合は、追跡中のサーバーなら確認
-# クエリ３が来たら、追跡中のサーバーを変更する
-print("".join(server)[::-1])
-
-# 追跡先が変わるのは、
-# 追跡中でないクエリ１が来ても、変わらない
+print(ans)

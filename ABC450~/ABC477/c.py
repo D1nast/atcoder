@@ -1,29 +1,33 @@
+# https://atcoder.jp/contests/abc477/tasks/abc477_c
+
+import bisect
 q = int(input())
 s = input()
 t = input()
-query = [] 
-ans = [ 0 for _ in range(len(s))]
-for i in range(q): query.append(list(map(int,input().split())))
-r = len(t)
+query = []
+pos = []
+for _ in range(q): query.append(list(map(int,input().split())))
 
-for l in range(len(s)-len(t)+1):
-    # print("l",l,"s[l:r]",s[l:l+r])
-    if s[l:l+r] == t:
-        ans[l]=1
-for i in range(1,len(s)): ans[i] = ans[i] + ans[i-1]
+for i in range(len(s)-len(t)+1):
+    for j in range(len(t)):
+        k = i+j
+        # 文字が含まれていないなら処理を中断
+        if s[k] != t[j]:
+            break
+        # 最後の文字まで含まれているなら追加する
+        if j==len(t)-1:
+            pos.append(i)
 
-
-for l, r in query:
-    l -= 1
-    r -= 1
-    hi = r - len(t) + 1                 # T が始められる一番右の位置
-    left = ans[l - 1] if l > 0 else 0   # l より前の個数
-    print("Yes" if hi >= l and ans[hi] - left >= 1 else "No")
-
-# for l,r in query:
-#     l-=1
-#     r-=1
-#     print("Yes" if ans[r-len(t)] - ans[l-1] >= 1 else "No")
-
-# print(ans)
-
+for i in range(q):
+    qi = query[i]
+    get = bisect.bisect_left(pos,qi[0]-1)
+    if get == len(pos):
+        print("No")
+        continue
+    else:
+        get = pos[get]
+    # 範囲内ならOK
+    if qi[0]-1 <= get and get+len(t)-1 <= qi[1]-1:
+        print("Yes")
+    else:
+        print("No")
